@@ -109,7 +109,7 @@ where
 	let metrics = <sc_network::Litep2pNetworkBackend as NetworkBackend<B, B::Hash>>::register_notification_metrics(
 		config.prometheus_registry(),
 	);
-	let (network, system_rpc_tx, tx_handler_controller, sync_service) = {
+	let (network, system_rpc_tx, tx_handler_controller, sync_service, _bitswap) = {
 		let params = BuildNetworkParams {
 			config: &config,
 			net_config,
@@ -122,6 +122,7 @@ where
 			warp_sync_config: None,
 			block_relay: None,
 			metrics,
+			gap_sync_body_policy: None,
 		};
 		build_network(params)?
 	};
